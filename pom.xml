@@ -18,6 +18,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
         <selenium.version>4.20.0</selenium.version>
+        <testng.version>7.11.0</testng.version>
+        <surefire.version>3.2.5</surefire.version>
+        <gearastral.ui.suite>testng.xml</gearastral.ui.suite>
         <jetty.http.port>8080</jetty.http.port>
     </properties>
 
@@ -39,6 +42,12 @@
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
 
@@ -116,7 +125,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
+                <version>${surefire.version}</version>
             </plugin>
         </plugins>
     </build>
@@ -130,11 +139,18 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <groups>ui</groups>
-                            <systemPropertyVariables>
-                                <gearastral.ui.enabled>true</gearastral.ui.enabled>
-                            </systemPropertyVariables>
+                            <failIfNoTests>true</failIfNoTests>
+                            <suiteXmlFiles>
+                                <suiteXmlFile>${project.basedir}/${gearastral.ui.suite}</suiteXmlFile>
+                            </suiteXmlFiles>
                         </configuration>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.apache.maven.surefire</groupId>
+                                <artifactId>surefire-testng</artifactId>
+                                <version>${surefire.version}</version>
+                            </dependency>
+                        </dependencies>
                     </plugin>
                 </plugins>
             </build>
